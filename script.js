@@ -4,11 +4,6 @@ function getComputerChoice() {
   return choices[randomIndex];
 }
 
-function getHumanChoice() {
-  const choice = prompt("Rock, paper, or scissors?");
-  return choice.toLowerCase();
-}
-
 const TRASH_TALK = {
   human: [
     "Beginner's luck. Several times in a row.",
@@ -67,3 +62,12 @@ function playRound(humanChoice, computerChoice) {
     history.push({ humanChoice, computerChoice, outcome: "computer" });
   }
 }
+
+// Each button carries its move in a data-choice attribute.
+// One loop gives every button the same listener, and the button itself says which move was picked.
+const choiceButtons = document.querySelectorAll("#choices button");
+choiceButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    playRound(button.dataset.choice, getComputerChoice());
+  });
+});

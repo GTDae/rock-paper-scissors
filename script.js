@@ -39,28 +39,49 @@ let humanScore = 0;
 let computerScore = 0;
 const history = [];
 
+const roundResult = document.querySelector("#round-result");
+const trashTalk = document.querySelector("#trash-talk");
+const recapList = document.querySelector("#recap");
+
+const OUTCOME_LABELS = {
+  tie: "Tie",
+  human: "You won",
+  computer: "Computer won",
+};
+
+// Everything that used to go to console.log now goes onto the page.
+function showRound(message, outcome) {
+  roundResult.textContent = message;
+  trashTalk.textContent = getTrashTalk(outcome);
+
+  const lastRound = history[history.length - 1];
+  const recapLine = document.createElement("li");
+  recapLine.textContent = `${lastRound.humanChoice} vs ${lastRound.computerChoice}. ${OUTCOME_LABELS[outcome]}.`;
+  recapList.appendChild(recapLine);
+}
+
 function playRound(humanChoice, computerChoice) {
   humanChoice = humanChoice.toLowerCase();
   computerChoice = computerChoice.toLowerCase();
 
+  let outcome;
+  let message;
+
   if (humanChoice === computerChoice) {
-    console.log(`Tie! Both chose ${humanChoice}.`);
-    console.log(getTrashTalk("tie"));
-    history.push({ humanChoice, computerChoice, outcome: "tie" });
-    return;
+    outcome = "tie";
+    message = `Tie! Both chose ${humanChoice}.`;
+  } else if (BEATS[humanChoice] === computerChoice) {
+    outcome = "human";
+    humanScore++;
+    message = `You win! ${humanChoice} beats ${computerChoice}.`;
+  } else {
+    outcome = "computer";
+    computerScore++;
+    message = `You lose! ${computerChoice} beats ${humanChoice}.`;
   }
 
-  if (BEATS[humanChoice] === computerChoice) {
-    humanScore++;
-    console.log(`You win! ${humanChoice} beats ${computerChoice}.`);
-    console.log(getTrashTalk("human"));
-    history.push({ humanChoice, computerChoice, outcome: "human" });
-  } else {
-    computerScore++;
-    console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
-    console.log(getTrashTalk("computer"));
-    history.push({ humanChoice, computerChoice, outcome: "computer" });
-  }
+  history.push({ humanChoice, computerChoice, outcome });
+  showRound(message, outcome);
 }
 
 // Each button carries its move in a data-choice attribute.

@@ -33,6 +33,8 @@ const BEATS = {
   scissors: "paper",
 };
 
+const WINNING_SCORE = 5;
+
 // The scores and the round history used to live inside playGame.
 // With the fixed round loop gone they sit at the top level, so every round can reach them.
 let humanScore = 0;
@@ -42,6 +44,9 @@ const history = [];
 const roundResult = document.querySelector("#round-result");
 const trashTalk = document.querySelector("#trash-talk");
 const recapList = document.querySelector("#recap");
+const scoreDisplay = document.querySelector("#score");
+const winnerDisplay = document.querySelector("#winner");
+const playAgainButton = document.querySelector("#play-again");
 
 const OUTCOME_LABELS = {
   tie: "Tie",
@@ -82,6 +87,42 @@ function playRound(humanChoice, computerChoice) {
 
   history.push({ humanChoice, computerChoice, outcome });
   showRound(message, outcome);
+  showScore();
+
+  if (humanScore === WINNING_SCORE || computerScore === WINNING_SCORE) {
+    endGame();
+  }
+}
+
+function showScore() {
+  scoreDisplay.textContent = `You: ${humanScore}, Computer: ${computerScore}`;
+}
+
+// First to five wins. The move buttons are switched off so the score cannot run past five.
+function endGame() {
+  winnerDisplay.textContent =
+    humanScore > computerScore ? "You win the game!" : "Computer wins the game!";
+  choiceButtons.forEach((button) => {
+    button.disabled = true;
+  });
+  playAgainButton.hidden = false;
+}
+
+function resetGame() {
+  humanScore = 0;
+  computerScore = 0;
+  history.length = 0;
+
+  showScore();
+  roundResult.textContent = "Pick a move to start.";
+  trashTalk.textContent = "";
+  winnerDisplay.textContent = "";
+  recapList.replaceChildren();
+
+  choiceButtons.forEach((button) => {
+    button.disabled = false;
+  });
+  playAgainButton.hidden = true;
 }
 
 // Each button carries its move in a data-choice attribute.
@@ -92,3 +133,5 @@ choiceButtons.forEach((button) => {
     playRound(button.dataset.choice, getComputerChoice());
   });
 });
+
+playAgainButton.addEventListener("click", resetGame);

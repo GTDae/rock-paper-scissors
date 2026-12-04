@@ -2,6 +2,8 @@
 
 The Odin Project, Foundations, [Rock Paper Scissors](https://www.theodinproject.com/lessons/foundations-rock-paper-scissors) project, with the UI added in [Revisiting Rock Paper Scissors](https://www.theodinproject.com/lessons/foundations-revisiting-rock-paper-scissors).
 
+![The game with Rock, Paper and Scissors buttons and the score at nought each](docs/screenshot.jpg)
+
 Live: [gtdae.github.io/rock-paper-scissors](https://gtdae.github.io/rock-paper-scissors/)
 
 ## How to play
